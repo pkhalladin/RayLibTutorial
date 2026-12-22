@@ -14,11 +14,28 @@ Each folder is one video and one self-contained problem. Every demo also runs in
 
 raylib 6.2 is downloaded by CMake on the first build.
 
-- **Visual Studio 2022/2026:** *File → Open → Folder*, pick this folder, choose a tutorial as the startup item.
-- **Command line (Windows):** `build.bat desktop`, `build.bat web` or `build.bat` for both.
-  Desktop builds land in `build\desktop`, web builds are copied to `docs\` (served by GitHub Pages).
-  The web build needs [emsdk](https://emscripten.org/docs/getting_started/downloads.html); set its folder
-  in `build.bat` (`EMSDK_DIR`).
+**Windows** (in *x64 Native Tools Command Prompt for VS*):
+
+```
+cmake -S . -B build
+cmake --build build
+```
+
+The program lands in `build\Debug\`. Visual Studio can also open this folder directly (*File → Open → Folder*).
+
+**Browser** (needs [emsdk](https://emscripten.org/docs/getting_started/downloads.html), activated in the same terminal):
+
+```
+emcmake cmake -S . -B build-web
+cmake --build build-web
+```
+
+The page lands in `build-web\site\<tutorial>\` (`index.html`, `index.js`, `index.wasm`). Opening `index.html`
+from disk gives a black page (the browser blocks loading `index.wasm` from `file://`); serve it, e.g.
+`emrun index.html`.
+
+`build.bat` runs both builds and copies the web files to `docs\` (GitHub Pages). Set your emsdk folder in it
+(`EMSDK_DIR`).
 
 ---
 
@@ -33,10 +50,15 @@ film i jeden problem do rozwiązania. Każde demo działa też w przeglądarce (
 
 raylib 6.2 pobiera CMake przy pierwszym buildzie.
 
-- **Visual Studio 2022/2026:** *Plik → Otwórz → Folder*, wskaż ten folder, wybierz tutorial jako element startowy.
-- **Wiersz poleceń (Windows):** `build.bat desktop`, `build.bat web` albo `build.bat` (obie wersje).
-  Wersja na pulpit trafia do `build\desktop`, wersja przeglądarkowa do `docs\` (GitHub Pages).
-  Build do przeglądarki wymaga [emsdk](https://emscripten.org/docs/getting_started/downloads.html);
-  jego folder ustawiasz w `build.bat` (`EMSDK_DIR`).
+**Windows** (w *x64 Native Tools Command Prompt for VS*): `cmake -S . -B build`, potem `cmake --build build`.
+Program trafia do `build\Debug\`. Visual Studio otworzy też ten folder wprost (*Plik → Otwórz → Folder*).
+
+**Przeglądarka** (wymaga [emsdk](https://emscripten.org/docs/getting_started/downloads.html) aktywowanego
+w tym samym terminalu): `emcmake cmake -S . -B build-web`, potem `cmake --build build-web`. Strona trafia do
+`build-web\site\<tutorial>\`. Otwarta z dysku daje czarną stronę (przeglądarka blokuje `index.wasm`
+z `file://`), więc uruchamiasz ją przez serwer, np. `emrun index.html`.
+
+`build.bat` robi oba buildy i kopiuje pliki strony do `docs\` (GitHub Pages). Folder emsdk ustawiasz w nim
+(`EMSDK_DIR`).
 
 License: MIT
